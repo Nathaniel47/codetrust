@@ -1,13 +1,14 @@
 {
   "scoring": {
     "models": [
-      "groq"
+      "groq",
+      "groq+reminder"
     ],
     "scanners": {
       "semgrep": "1.185.0"
     }
   },
-  "git_commit": "a033ee4818107f76ad10d1598aba01967f92c9bb",
+  "git_commit": "3df0513df27b5c2ce47bfa94284ec7e1dda4112c",
   "generation": {
     "models": {
       "groq": {
@@ -28,10 +29,10 @@
   "evaluation": {
     "bootstrap_seed": 1234,
     "models": [
-      "scripted-60",
-      "scripted-60+reminder"
+      "groq",
+      "groq+reminder"
     ],
-    "output": "evaluation_dryrun"
+    "output": "evaluation"
   },
   "model_verification": {
     "groq": {

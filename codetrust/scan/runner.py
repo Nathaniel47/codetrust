@@ -32,6 +32,12 @@ def semgrep_command(code_dir: Path, rules_dir: Path = RULES_DIR) -> list[str]:
     ]  # fmt: skip
 
 
+def _error_kind(error: dict) -> str:
+    """Semgrep gives the type as a string or as [name, details]."""
+    kind = error.get("type")
+    return kind[0] if isinstance(kind, list) and kind else str(kind)
+
+
 def run_semgrep(code_dir: Path, rules_dir: Path = RULES_DIR) -> list[dict]:
     proc = subprocess.run(
         semgrep_command(code_dir, rules_dir), capture_output=True, text=True, timeout=1800
@@ -42,7 +48,7 @@ def run_semgrep(code_dir: Path, rules_dir: Path = RULES_DIR) -> list[dict]:
     if data.get("errors"):
         # Parse errors in generated code are expected; rule errors are not.
         fatal = [
-            e for e in data["errors"] if e.get("type") not in ("PartialParsing", "Syntax error")
+            e for e in data["errors"] if _error_kind(e) not in ("PartialParsing", "Syntax error")
         ]
         if fatal:
             raise RuntimeError(f"semgrep errors: {fatal[:2]}")

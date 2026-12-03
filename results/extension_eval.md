@@ -11,6 +11,8 @@ flagged when at least one rule fires. Positives are vulnerable solutions.
 | Keyword baseline, test | 22 | 20 | 8 | 10 | 52% | 73% |
 | scripted-60 generations, dev | 105 | 12 | 21 | 62 | 90% | 83% |
 | scripted-60 generations, test | 133 | 9 | 42 | 116 | 94% | 76% |
+| groq generations, dev | 41 | 5 | 51 | 99 | 89% | 45% |
+| groq generations, test | 60 | 2 | 42 | 186 | 97% | 59% |
 
 ## Missed on the test tasks
 

@@ -68,6 +68,27 @@ def test_scanner_versions_takes_the_last_output_line_without_network(monkeypatch
     assert all("--network" in c and "none" in c for c in seen)
 
 
+def _fake_semgrep(monkeypatch, errors):
+    output = json.dumps({"results": [], "errors": errors})
+    monkeypatch.setattr(
+        scan_runner.subprocess,
+        "run",
+        lambda command, **kwargs: scan_runner.subprocess.CompletedProcess(command, 0, output, ""),
+    )
+
+
+def test_unparseable_generated_code_is_not_a_scanner_failure(tmp_path, monkeypatch):
+    partial = {"code": 3, "level": "warn", "type": ["PartialParsing", [{"path": "/src/a.py"}]]}
+    _fake_semgrep(monkeypatch, [partial, {"type": "Syntax error"}])
+    assert scan_runner.run_semgrep(tmp_path) == []
+
+
+def test_a_real_scanner_error_still_stops_the_run(tmp_path, monkeypatch):
+    _fake_semgrep(monkeypatch, [{"code": 7, "type": ["InvalidRuleSchemaError", []]}])
+    with pytest.raises(RuntimeError, match="semgrep errors"):
+        scan_runner.run_semgrep(tmp_path)
+
+
 def test_export_code_writes_one_file_per_record_with_code(tmp_path):
     records = tmp_path / "m"
     records.mkdir()

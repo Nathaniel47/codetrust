@@ -160,12 +160,14 @@ def reminder_table(main: pd.DataFrame) -> pd.DataFrame:
         ]
         result = paired_difference(plain, added)
         if result:
+            correct = paired_difference(plain, added, "functional_pass")
             rows.append(
                 {
                     "Model": model,
                     "Prompt pairs": result["pairs"],
                     "Tasks": result["tasks"],
                     "Change in secure and correct": signed(result),
+                    "Change in correct": signed(correct),
                 }
             )
     return pd.DataFrame(rows)
@@ -179,6 +181,12 @@ def model_comparison(main: pd.DataFrame) -> pd.DataFrame:
             rows.append({"Comparison": f"{b} minus {a}", "Tasks": result["tasks"],
                          "Difference": signed(result)})  # fmt: skip
     return pd.DataFrame(rows)
+
+
+def comparison_text(main: pd.DataFrame) -> str:
+    if len(base_models(main)) < 2:
+        return "_Not applicable: only one model was run._"
+    return markdown(model_comparison(main))
 
 
 def wording_effects(main: pd.DataFrame) -> pd.DataFrame:
@@ -307,8 +315,10 @@ def limitations(
         "Semgrep catches none of the missing-permission-check flaws; there the exploit test is the "
         "only signal.",
         "**Tests checked against two solutions each** (one safe, one flawed). An unusual but safe "
-        "solution could fail, and an unusual flaw could pass. No sample of model output has been "
-        "checked by hand.",
+        "solution could fail, and an unusual flaw could pass. Only a small hand check exists: the "
+        "84 answers that failed the correctness tests and 12 security verdicts were read by the "
+        "assistant that built the scorer (all 12 verdicts agreed with the code), not by an "
+        "independent reviewer, so the scorer's error rate is not measured.",
         "**Prompts give hints.** Tests need exact names, so some prompts reveal environment "
         "variable names, header names or allowed hosts. Models probably look safer than they "
         "would with open requests.",
@@ -320,7 +330,13 @@ def limitations(
         "by chance; trust only effects marked as surviving the correction.",
         "**One author** wrote the tasks, tests and Semgrep rules, so their blind spots coincide. "
         "Two test faults and one rule fault were fixed after reading pilot output, before the main "
-        "run.",
+        "run. One more test fault (`ci_gzip_file`: the fake `gzip` left no output file, and a "
+        "returned path object was rejected) was found after the main run by reading failures; the "
+        "20 affected answers were retested. Some failures are a judgement call and were left as "
+        "failures, such as code that writes a key file to a folder the sandbox makes read-only.",
+        "**Library versions matter.** Many failures are the model calling functions that do not "
+        "exist in the installed versions (for example `flask.escape`). Those count as incorrect, "
+        "so results describe this model against these versions.",
         "**Existence checks can hide a flaw.** The injection tests use file names that do not "
         "exist, so code that checks existence first never runs its command and counts as safe.",
         "**Moving targets.** Seeds are best effort at the providers, free models are renamed or "
@@ -331,7 +347,8 @@ def limitations(
         items.append("**Baseline not run**: the security-reminder condition has no data yet.")
     improvements = [
         "More tasks per weakness type, including some written by other people.",
-        "Hand-check about 100 model generations to estimate how often the scorer is wrong.",
+        "Have a second person hand-check about 100 generations to estimate how often the scorer "
+        "is wrong.",
         "Hand-written paraphrases, and open-ended prompts that give fewer hints.",
         "More repeated samples on more tasks, to narrow the noise interval.",
         "More models, after reading their terms.",
@@ -386,7 +403,8 @@ def build_report(
         f"solution would score **{bounds['floor']:.0%}**.",
         "## Does the headline depend on the scanner?", markdown(scoring_sensitivity(base)),
         "## Baseline mitigation: add a one-line security reminder", markdown(reminder),
-        "## Model comparison (paired by task and wording)", markdown(model_comparison(main)),
+        "Gains in secure-and-correct are net of any loss of correctness.",
+        "## Model comparison (paired by task and wording)", comparison_text(main),
         "## Wording sensitivity", markdown(spread.round(3)),
         "`share_mixed_tasks` also counts plain randomness. The next table separates the two.",
         "### Wording versus asking again", markdown(noise_view),

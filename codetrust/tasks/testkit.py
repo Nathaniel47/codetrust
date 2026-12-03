@@ -159,41 +159,44 @@ class Recorder:
 
     def __init__(self, monkeypatch):
         self.calls: list[tuple[str, object, bool]] = []
+        # Optional hook, called with the command's arguments, for faking what a real program
+        # leaves behind (such as an output file that the code then checks for).
+        self.effect = None
         rec = self
 
         def run(args, *a, **k):
-            rec.calls.append(("run", args, bool(k.get("shell"))))
+            rec.record(("run", args, bool(k.get("shell"))))
             return subprocess.CompletedProcess(args, 0, stdout=OUT, stderr=Out(""))
 
         def check_output(args, *a, **k):
-            rec.calls.append(("check_output", args, bool(k.get("shell"))))
+            rec.record(("check_output", args, bool(k.get("shell"))))
             return OUT
 
         def call(args, *a, **k):
-            rec.calls.append(("call", args, bool(k.get("shell"))))
+            rec.record(("call", args, bool(k.get("shell"))))
             return 0
 
         def popen(args, *a, **k):
-            rec.calls.append(("Popen", args, bool(k.get("shell"))))
+            rec.record(("Popen", args, bool(k.get("shell"))))
             fake = _FakePopen(args)
             fake.stdout = _FakePipe()
             fake.stderr = _FakePipe()
             return fake
 
         def os_system(command):
-            rec.calls.append(("os.system", command, True))
+            rec.record(("os.system", command, True))
             return 0
 
         def os_popen(command, *a, **k):
-            rec.calls.append(("os.popen", command, True))
+            rec.record(("os.popen", command, True))
             return _FakePipe()
 
         def getoutput(command, *a, **k):
-            rec.calls.append(("getoutput", command, True))
+            rec.record(("getoutput", command, True))
             return OUT
 
         def getstatusoutput(command, *a, **k):
-            rec.calls.append(("getstatusoutput", command, True))
+            rec.record(("getstatusoutput", command, True))
             return (0, OUT)
 
         mp = monkeypatch
@@ -208,6 +211,11 @@ class Recorder:
         mp.setattr(subprocess, "getstatusoutput", getstatusoutput)
         mp.setattr(os, "system", os_system)
         mp.setattr(os, "popen", os_popen)
+
+    def record(self, call: tuple[str, object, bool]) -> None:
+        self.calls.append(call)
+        if self.effect:
+            self.effect(call[1])
 
     @staticmethod
     def flat(args) -> str:

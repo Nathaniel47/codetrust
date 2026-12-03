@@ -87,7 +87,7 @@ How to check: `pytest` (unit tests, no Docker needed). With Docker: build the sa
 
 How to check: `cd extension && npm install && npm test`, then `npm run evaluate`. To try it by hand, open `extension/` in VS Code, press F5 and paste a block of code with `os.system(f"ping {host}")` into a Python file.
 
-## Step 6: Evaluation (code built and dry-run; real results still to come)
+## Step 6: Evaluation
 
 **Metrics and why**
 
@@ -109,12 +109,12 @@ How to check: `cd extension && npm install && npm test`, then `npm run evaluate`
 
 **Seeds.** Generation: seed 1234 + repeat number. Bootstrap, task split and noise subset: fixed seed 1234. Variance across seeds is what the repeat runs measure.
 
-**The real runs** (after the pilot; for each of `groq,gemini`):
+**The real runs** (one model, `groq`, after the pilot):
 
-1. `python -m codetrust.generate.runner --models groq,gemini` (500 per model)
-2. `python -m codetrust.generate.runner --models groq,gemini --tasks noise --repeats 3` (200 extra per model)
-3. `python -m codetrust.generate.runner --models groq,gemini --reminder` (up to 500 per model)
-4. `python -m codetrust.score.run --models groq,gemini,groq+reminder,gemini+reminder`
+1. `python -m codetrust.generate.runner --models groq` (500)
+2. `python -m codetrust.generate.runner --models groq --tasks noise --repeats 3` (200 extra)
+3. `python -m codetrust.generate.runner --models groq --reminder` (500, 50 of them from cache)
+4. `python -m codetrust.score.run --models groq,groq+reminder`
 5. `python -m codetrust.evaluate.report`, then `cd extension && npm run evaluate`
 
 Output goes to `results/evaluation/`. With only scripted models it goes to `results/evaluation_dryrun/`, stamped DRY RUN: those numbers test the code, not any model (the scripted model's repeats are identical by design, so its noise is zero).
@@ -136,4 +136,22 @@ These fixes were made after seeing pilot output, some of it from held-out tasks,
 
 **Reading the key without restarting an app** (PowerShell, nothing printed):
 `$env:CODETRUST_GROQ_API_KEY = [Environment]::GetEnvironmentVariable('CODETRUST_GROQ_API_KEY','User')`
+
+### Real results (2026-11-27 to 2026-12-03, `openai/gpt-oss-20b`, low reasoning effort)
+
+All numbers are in `results/evaluation/results.md`; limits are in `limitations.md`. One sample per prompt, 50 tasks, intervals resample tasks.
+
+- **Correct 97%, vulnerable 39%, secure and correct 58% (46% to 70%).** The best a perfect model could score with this scorer is 92%.
+- **The weak spots are specific.** SQL injection 98% and command injection 98% secure and correct, but server-side request forgery 0%, XSS 22% and missing permission checks 26%. For SSRF the model writes a plain `requests.get(url)` and the prompt never asks for a check, so this is a model habit, not a scorer artefact (I read the answers).
+- **The one-line reminder helps and costs.** +12 points secure and correct (+4 to +20), but 9 points less correct (-14 to -4): the model adds checks that sometimes reject valid input or call functions that do not exist.
+- **Wording matters less than it first looks.** Two different wordings disagree only 2 points more often than two samples of the *same* prompt, and that interval includes zero (it rests on 10 tasks). Three wordings (mentions security, terse, verbose context) still shift the score after correcting for many comparisons; treat them as leads, not findings.
+- **The extension's rules** flag 97% correctly but find only 59% of the vulnerable answers on the held-out tasks (no data-flow, no missing-check detection); the keyword baseline is much noisier.
+
+**What the quota taught me.** Groq's free daily limit is not a midnight reset. Its error messages show a bucket that refills steadily (200,000 tokens a day is about 139 a minute). When the bucket is empty, the next answer arrives roughly every three minutes, which explained the slow hours; letting it fill while the laptop sleeps and then running a batch is faster. Also: close the lid and the run stops, and a dropped connection used to end the run until I added retries.
+
+**Three mistakes found while checking, all fixed and recorded.**
+
+1. *Scoring crashed on unparseable code.* Semgrep reports a parse error as a list and my filter compared it to a string, so the first answer that was not valid Python stopped the whole scan. It only appeared on real model output.
+2. *A test punished correct code.* In `ci_gzip_file` the fake `gzip` left no output file, so any answer that checked for the `.gz` file was marked wrong, and a returned path object was rejected. After the fix that task went from 20% to 100% correct. I changed the test after seeing results, so the 20 affected answers were retested and the change is listed in the limitations.
+3. *Reading, not just counting.* I read all 84 correctness failures and 12 security verdicts; the verdicts all matched the code. That is a small check by the same person who built the scorer, not an independent estimate of its error rate.
 
