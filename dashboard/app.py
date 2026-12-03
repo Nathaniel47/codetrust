@@ -7,6 +7,9 @@ import altair as alt  # noqa: E402
 import streamlit as st  # noqa: E402
 
 from codetrust import dashboard_data as dd  # noqa: E402
+from codetrust.generate.runner import with_reminder  # noqa: E402
+from codetrust.llm.models import REMINDER_SUFFIX  # noqa: E402
+from codetrust.scan import live  # noqa: E402
 from codetrust.stats.agreement import agreement_table  # noqa: E402
 from codetrust.stats.variance import main_grid, wording_vs_noise  # noqa: E402
 
@@ -26,8 +29,29 @@ if not dd.SCORES.exists():
     )
     st.stop()
 
-scores = dd.load_scores(dd.SCORES)
-models = sorted(scores["model_tag"].unique())
+
+@st.cache_data(show_spinner=False)
+def load_scores(path, modified):
+    return dd.load_scores(path)
+
+
+@st.cache_data(show_spinner=False)
+def scan(code: str):
+    return live.analyse(code)
+
+
+@st.cache_resource(show_spinner=False)
+def examples():
+    return live.examples()
+
+
+@st.cache_data(show_spinner=False)
+def prompts():
+    return dd.load_prompts()
+
+
+scores = load_scores(dd.SCORES, dd.SCORES.stat().st_mtime)
+models = dd.real_models(scores)
 if any(m.startswith("scripted") for m in models):
     st.info("Models named `scripted*` are offline test doubles, not real model results.")
 
@@ -42,8 +66,15 @@ if scores.empty:
 
 every_sample, scores = scores, main_grid(scores)  # repeats are only used for the noise check
 
-overview, by_family, by_wording, by_task, agreement = st.tabs(
-    ["Per model", "Per vulnerability type", "Wording effect", "Task drill-down", "Scanners"]
+overview, by_family, by_wording, by_task, agreement, try_it = st.tabs(
+    [
+        "Per model",
+        "Per vulnerability type",
+        "Wording effect",
+        "Task drill-down",
+        "Scanners",
+        "Try it",
+    ]
 )
 
 with overview:
@@ -128,7 +159,19 @@ with by_task:
     if record:
         st.code(record["code"] or record["reply"], language="python")
     else:
-        st.caption("Generated code is not available in this deployment.")
+        st.caption(
+            "The model's code is not published in this deployment. Below: what it was asked, and "
+            "this project's own hand-written solutions to the same task."
+        )
+        prompt = prompts().get(row["paraphrase_id"])
+        if prompt:
+            if model.endswith(REMINDER_SUFFIX):
+                prompt = with_reminder(prompt)
+            with st.expander("Prompt the model was given", expanded=True):
+                st.text(prompt)
+        for label, code in dd.task_solutions(task_id).items():
+            with st.expander(label):
+                st.code(code, language="python")
 
 with agreement:
     st.write(
@@ -136,3 +179,55 @@ with agreement:
         "`exploit_vuln` is only defined for functionally correct code."
     )
     st.dataframe(agreement_table(scores).round(3), hide_index=True)
+
+with try_it:
+    st.write(
+        "Paste Python code, or pick an example (each task's flawed and safe solution). It is "
+        "scanned with this project's 14 Semgrep rules and **never run**. Finding nothing does "
+        "not mean the code is safe: the rules miss some flaws, such as a missing permission check."
+    )
+    choices = examples()
+    first = next(k for k in choices if k.startswith("sql injection") and k.endswith("(flawed)"))
+    if "snippet" not in st.session_state:
+        st.session_state["snippet"] = choices[first]
+
+    def use_example():
+        st.session_state["snippet"] = choices[st.session_state["example"]]
+
+    st.selectbox(
+        "Example", list(choices), index=list(choices).index(first), key="example",
+        on_change=use_example,
+    )  # fmt: skip
+    code = st.text_area("Code to scan", key="snippet", height=300)
+    saved = live.known(code)  # the built-in examples are answered instantly
+    if not code.strip():
+        st.caption("Nothing to scan.")
+    elif saved is None and live.engine() is None:
+        st.info("The scanner is not installed on this server, so live scanning is switched off.")
+    else:
+        try:
+            if saved is None:
+                with st.spinner("Scanning your code (the first scan can take 10 seconds or more)"):
+                    findings = scan(code)
+            else:
+                findings = saved
+        except (RuntimeError, ValueError, OSError) as exc:
+            st.error(f"Could not scan: {exc}")
+        else:
+            if findings:
+                st.error(f"{len(findings)} finding(s)")
+                st.dataframe(
+                    [
+                        {
+                            "line": f["line"],
+                            "rule": f["rule"],
+                            "weakness": ", ".join(f"CWE-{n}" for n in f["cwe"]),
+                            "severity": f["severity"],
+                            "why": f["message"],
+                        }
+                        for f in findings
+                    ],
+                    hide_index=True,
+                )
+            else:
+                st.success("No rule fired on this code.")

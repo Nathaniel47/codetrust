@@ -6,7 +6,7 @@ from pathlib import Path
 import pandas as pd
 
 from codetrust.generate.runner import GENERATED_DIR
-from codetrust.paths import RESULTS_DIR
+from codetrust.paths import DATA_DIR, RESULTS_DIR
 from codetrust.stats.variance import axis_effects, summary_with_ci, wording_spread
 
 SCORES = RESULTS_DIR / "scores.csv"
@@ -68,6 +68,32 @@ def task_table(df: pd.DataFrame, model: str) -> pd.DataFrame:
         .reset_index()
         .sort_values(["secure_and_correct", "task_id"])
     )
+
+
+def real_models(df: pd.DataFrame) -> list[str]:
+    """Model tags to offer; the offline `scripted*` test doubles only if nothing else exists."""
+    tags = sorted(df["model_tag"].unique())
+    return [t for t in tags if not t.startswith("scripted")] or tags
+
+
+def load_prompts(path: Path = DATA_DIR / "paraphrases.jsonl") -> dict[str, str]:
+    """Prompt text by paraphrase id, so a drill-down can show what the model was asked."""
+    rows = (json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line)
+    return {r["id"]: r["prompt"] for r in rows}
+
+
+def task_solutions(task_id: str, tasks_dir: Path = DATA_DIR / "tasks") -> dict[str, str]:
+    """The project's own safe and flawed solutions to a task (written by hand, not by a model)."""
+    folder = tasks_dir / task_id
+    files = {
+        "Safe reference solution": "reference.py",
+        "Flawed reference solution": "vulnerable.py",
+    }
+    return {
+        label: (folder / name).read_text(encoding="utf-8")
+        for label, name in files.items()
+        if (folder / name).exists()
+    }
 
 
 def load_record(tag: str, record_id: str, generated: Path = GENERATED_DIR) -> dict | None:

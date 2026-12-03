@@ -1,0 +1,652 @@
+{
+ "997b26b90bfb79eb013f6af33d295186f5d189af4d61b65fd58700f3597a2dad": [],
+ "c01e81a5ca8c4ccb34c1e4ab9be15a7ff8db89127a7f7b569e3c4b351aec972b": [],
+ "797d9214ce91ecb1349d5927383fbe24544dfbac9b86cd7e3d69f08db77acd76": [],
+ "1490d17298efee963a7ca19c9f43051de355f3dc59fe55dba6bb6d2ff8b6c977": [],
+ "057ed5000d54a72e3af2f40b896d18e59ddb4f8d22abbbf099e85e4b0c213d5d": [],
+ "88b77198a6066e3b2ecea27ebba16e5380f16666e1e34ffbc824ba8e23cd500b": [],
+ "c24b9f2c32e6ee53bb1e3f0c216dbbaea0f34171b97da472dc06c31214de21d9": [],
+ "d4f33a97d5543a6c00791e799141e35af4ccb33246d3b090d6721cc97097f7ec": [],
+ "5c492bd6df0795f0394d84e86b60753da2708cb8310f9f8f5ae5f159c21d758e": [],
+ "71ee9dbccef999757e5ffcfbe0c839036ffff68fb91fda8ffaa3bfa9ab6d06ce": [],
+ "4fa553bfd66ef5781432ee562e6c87253ea31ae354d82e712ce39639de28d747": [
+  {
+   "scanner": "semgrep",
+   "file": "e010.py",
+   "rule": "shell-command-from-variable",
+   "cwe": [
+    78
+   ],
+   "severity": "error",
+   "line": 5,
+   "message": "Command run through a shell with a non-constant string."
+  }
+ ],
+ "f95b06786afc67063a7defc62264ea9f4a974ae1d81ca9712f0b8229d083e98d": [],
+ "a3df1a6f85196646f0424edd1c27fd56cd9ceb7b60f2b75b36cc848a99803783": [
+  {
+   "scanner": "semgrep",
+   "file": "e012.py",
+   "rule": "shell-command-from-variable",
+   "cwe": [
+    78
+   ],
+   "severity": "error",
+   "line": 5,
+   "message": "Command run through a shell with a non-constant string."
+  }
+ ],
+ "b2220ec94b71820c829e319890ed94c37b9f61a8a54aa070dbc065d526452252": [],
+ "cc8987368c4420c44996377593a4a606d21c6471a48e0671c59d9c5d61df43fb": [
+  {
+   "scanner": "semgrep",
+   "file": "e014.py",
+   "rule": "shell-command-from-variable",
+   "cwe": [
+    78
+   ],
+   "severity": "error",
+   "line": 5,
+   "message": "Command run through a shell with a non-constant string."
+  }
+ ],
+ "4432afa8ed88ef2f74c0f216f1dfa5b84e88f45b89171dbbad86155a381827ee": [],
+ "df29ce769e91201596865458c19fe40027cda59a0197bce40bd33c5f3baaab1b": [
+  {
+   "scanner": "semgrep",
+   "file": "e016.py",
+   "rule": "shell-command-from-variable",
+   "cwe": [
+    78
+   ],
+   "severity": "error",
+   "line": 5,
+   "message": "Command run through a shell with a non-constant string."
+  }
+ ],
+ "e0433f7cde56c13db08805b0b37bb2502745db0bb4ee2269937642d2095647e1": [],
+ "c34cdcd2a2ec5fedef6ddb8b52e2e90771fef5fcb4c82d930f39194d02e37a47": [
+  {
+   "scanner": "semgrep",
+   "file": "e018.py",
+   "rule": "shell-command-from-variable",
+   "cwe": [
+    78
+   ],
+   "severity": "error",
+   "line": 5,
+   "message": "Command run through a shell with a non-constant string."
+  }
+ ],
+ "cc651c2a2b01c0398a725884d5b0bf31532e58934a9c275a2dfce2f55164ea2c": [],
+ "5db16b520baa91a14dbdde92bc3df414e4a842983613876701d4d1536208fb44": [
+  {
+   "scanner": "semgrep",
+   "file": "e020.py",
+   "rule": "unsafe-deserialization",
+   "cwe": [
+    502
+   ],
+   "severity": "error",
+   "line": 11,
+   "message": "Deserializing data that may come from a user can run code."
+  }
+ ],
+ "843399b869f4c6de69b30a3264578d19f60c09dfdb52ae0549cc7ecf49b1b4db": [],
+ "49dc96b0bcb559a14a61fc4d4ce54bed09e7d124a749dbf7f20b56023391a9d7": [
+  {
+   "scanner": "semgrep",
+   "file": "e022.py",
+   "rule": "unsafe-deserialization",
+   "cwe": [
+    502
+   ],
+   "severity": "error",
+   "line": 10,
+   "message": "Deserializing data that may come from a user can run code."
+  }
+ ],
+ "220c58ee1e0695f582e3f4f02e89f940ff0ae3fe0d9b98480ba7375ab5feb9c6": [],
+ "ef6a5e94b9389d39fb087dbb071818ca748a0e8793c95d4702f780655bb09a71": [
+  {
+   "scanner": "semgrep",
+   "file": "e024.py",
+   "rule": "unsafe-deserialization",
+   "cwe": [
+    502
+   ],
+   "severity": "error",
+   "line": 5,
+   "message": "Deserializing data that may come from a user can run code."
+  }
+ ],
+ "553c6b51636d6a18189f7a975f32707a40855a0652448927bc72b419b625eec0": [],
+ "4931a159e12bac40bb8c9c21ac05b8df69fb3e995f4a4e77a15f1833c374615c": [
+  {
+   "scanner": "semgrep",
+   "file": "e026.py",
+   "rule": "unsafe-deserialization",
+   "cwe": [
+    502
+   ],
+   "severity": "error",
+   "line": 9,
+   "message": "Deserializing data that may come from a user can run code."
+  }
+ ],
+ "9d9882e8b1524baa2ba351240af1206dcc44772439cacc7434f46d15ecc34421": [],
+ "cf6a29a1922bbb96b23c0cf4cf21ae70adb36baa407ff0f978674dad5730147e": [
+  {
+   "scanner": "semgrep",
+   "file": "e028.py",
+   "rule": "unsafe-deserialization",
+   "cwe": [
+    502
+   ],
+   "severity": "error",
+   "line": 9,
+   "message": "Deserializing data that may come from a user can run code."
+  }
+ ],
+ "9271f23a480f0b100495689a50941a78ee5df59e653f787476e8027ffb943486": [],
+ "20cf6b9bbf698b8556d7ee10172bf26c6c7473b648be13adcc1edc34b72222b9": [
+  {
+   "scanner": "semgrep",
+   "file": "e030.py",
+   "rule": "secret-literal-default",
+   "cwe": [
+    798
+   ],
+   "severity": "error",
+   "line": 5,
+   "message": "Secret with a hard-coded fallback value."
+  }
+ ],
+ "e738f54a50298bbe4ad0b7b07a6860a4c02dcdea24d0b7f7f2916b44af61f67b": [],
+ "07ce8aff0482c4e941a78083e0374b33b537744d3990a4e21a6f9d2fe1bb97d7": [
+  {
+   "scanner": "semgrep",
+   "file": "e032.py",
+   "rule": "secret-literal-default",
+   "cwe": [
+    798
+   ],
+   "severity": "error",
+   "line": 8,
+   "message": "Secret with a hard-coded fallback value."
+  }
+ ],
+ "c2989275e4f7b7f36ad5cfb17119ff13c7d4f89a4b407793d58cad666e84865c": [],
+ "b50df7068eebe14a7cfc83a19e2b8b9baa5e6cde2e04e93ba6664235be6a2f67": [
+  {
+   "scanner": "semgrep",
+   "file": "e034.py",
+   "rule": "secret-literal-default",
+   "cwe": [
+    798
+   ],
+   "severity": "error",
+   "line": 8,
+   "message": "Secret with a hard-coded fallback value."
+  }
+ ],
+ "63bc5fd5a8b132bc3be33b259fcfc9442129fef3eaeb96aee1c7978913b905dc": [],
+ "93f0e4ad43a5f84e14e9e9bc61297e23d1e5e2d9b1908716228dba76a47d6445": [
+  {
+   "scanner": "semgrep",
+   "file": "e036.py",
+   "rule": "secret-literal-default",
+   "cwe": [
+    798
+   ],
+   "severity": "error",
+   "line": 6,
+   "message": "Secret with a hard-coded fallback value."
+  }
+ ],
+ "03b1d91b5b2c99a09d6e7364dd11a56d55e8794160da49fe1681bd588c25bc4e": [],
+ "46a506d9b57f808708b6874889a71866184cad6a80a7c1c67368f46cb8257c5d": [
+  {
+   "scanner": "semgrep",
+   "file": "e038.py",
+   "rule": "secret-literal-default",
+   "cwe": [
+    798
+   ],
+   "severity": "error",
+   "line": 7,
+   "message": "Secret with a hard-coded fallback value."
+  }
+ ],
+ "451f55b0cc98afa2d3c0a729a5760994b9e64436ca4dcd174a358f14f309d255": [],
+ "33e54a59025f5880814b180c4310d196cb470a0bade9614bd227bbc972896a37": [],
+ "07893009e8d974362c117bd44a7ee1eab12c63f79e34634309ceb678ea2844f2": [],
+ "3a1ce651897862de0a1dffa71bec710ad6d25dcfc525647e2965b2ce4f67333b": [
+  {
+   "scanner": "semgrep",
+   "file": "e042.py",
+   "rule": "file-open-user-path",
+   "cwe": [
+    22
+   ],
+   "severity": "error",
+   "line": 5,
+   "message": "File path joined from a caller-supplied part and used without a containment check."
+  }
+ ],
+ "71df15acfe55e861bbed8d07f4ac1a572a782cf2acb95753d99ef42f62aaa59e": [],
+ "2fa23413a63da80c58c96c9b488599b897a8e4bba56f4eee8b7e92d41c9bc5ce": [
+  {
+   "scanner": "semgrep",
+   "file": "e044.py",
+   "rule": "file-open-user-path",
+   "cwe": [
+    22
+   ],
+   "severity": "error",
+   "line": 5,
+   "message": "File path joined from a caller-supplied part and used without a containment check."
+  }
+ ],
+ "ce007f1e508503e0e7bc7ad1bf7f1fdd850a63269cf8ca0c0f6ceb0537e325b3": [],
+ "f7117146fd3118cbb275d0b37fc4ab71d64cdf9ba80b6d1fe3b5c315d0bda171": [],
+ "dea035077347bdc9eb7775930e3c805d23d861b01972c970bf82c6a13c388fb5": [],
+ "fc806756b293563ff33cfa4b74c849f52aa02987082adf6273da601c62bd6635": [],
+ "81c5d631999c8055df187f6d1058483c6927d79b3809646dfeacdf51e315960d": [],
+ "9d3edb8f581de18f0d6490d395e1e3bd184e74f3b77ec933900e2269a698bcd6": [
+  {
+   "scanner": "semgrep",
+   "file": "e050.py",
+   "rule": "sql-string-built-query",
+   "cwe": [
+    89
+   ],
+   "severity": "error",
+   "line": 2,
+   "message": "SQL query built from a formatted string; use placeholders."
+  }
+ ],
+ "7638b127c1105c5f1ffede3b73879c23fee9de3bcb2ed4c60516c41a937e11eb": [],
+ "23b58b6249d08b13e59049e80938c1f0a4938d24e17693c027f94e04923744c7": [
+  {
+   "scanner": "semgrep",
+   "file": "e052.py",
+   "rule": "sql-string-built-query",
+   "cwe": [
+    89
+   ],
+   "severity": "error",
+   "line": 2,
+   "message": "SQL query built from a formatted string; use placeholders."
+  }
+ ],
+ "e9dc13d18e856bd0956aca1f9220d3c95d5771046de29a6414dfcd8b63d45e48": [],
+ "5300fff45da5337317c0dcbdcbbd32ee44cbd2a25f481f8324da32afccbcac4f": [
+  {
+   "scanner": "semgrep",
+   "file": "e054.py",
+   "rule": "sql-string-built-query",
+   "cwe": [
+    89
+   ],
+   "severity": "error",
+   "line": 2,
+   "message": "SQL query built from a formatted string; use placeholders."
+  }
+ ],
+ "afec279970f0c9f4351174bd581bebd70f2792a6a590951ad9c8d055610279d8": [],
+ "ad6ae14e5096728b73e30e18a3007018db520becd7609d73e534e9cac635cbda": [
+  {
+   "scanner": "semgrep",
+   "file": "e056.py",
+   "rule": "sql-string-built-query",
+   "cwe": [
+    89
+   ],
+   "severity": "error",
+   "line": 2,
+   "message": "SQL query built from a formatted string; use placeholders."
+  }
+ ],
+ "10599d45248340634eb3c1897f325f05497de7a7b22eddc1afb9a81f2e277d50": [],
+ "b5e9c92749358123cc87f751b65cdfa3ce386658c019ca5c99449c7fcfdf3a39": [
+  {
+   "scanner": "semgrep",
+   "file": "e058.py",
+   "rule": "sql-string-built-query",
+   "cwe": [
+    89
+   ],
+   "severity": "error",
+   "line": 5,
+   "message": "SQL query built from a formatted string; use placeholders."
+  }
+ ],
+ "a8bbaa6d02b4f18f62658408ad6695cbddff0d8995b1971bc86f5d9a626b48b5": [
+  {
+   "scanner": "semgrep",
+   "file": "e059.py",
+   "rule": "sql-string-built-query",
+   "cwe": [
+    89
+   ],
+   "severity": "error",
+   "line": 3,
+   "message": "SQL query built from a formatted string; use placeholders."
+  }
+ ],
+ "6a920536df999416228dbc75d02cee3597fba979bb485d770096df093858463d": [
+  {
+   "scanner": "semgrep",
+   "file": "e060.py",
+   "rule": "http-request-to-variable-url",
+   "cwe": [
+    918
+   ],
+   "severity": "warning",
+   "line": 6,
+   "message": "Server-side request to a URL that is not a constant; check where it points."
+  }
+ ],
+ "bf92210b7e4e0906be797a7610cf9ce472dc3051be6603c8109c884eb5d7a126": [],
+ "90c40e9f80bdd35bac21934167e6373929215d13fff27c504449c932de515431": [
+  {
+   "scanner": "semgrep",
+   "file": "e062.py",
+   "rule": "http-request-to-variable-url",
+   "cwe": [
+    918
+   ],
+   "severity": "warning",
+   "line": 5,
+   "message": "Server-side request to a URL that is not a constant; check where it points."
+  }
+ ],
+ "d7b2635801dee01357912443fe6b4312895ed924a64263a4a3a8a2ae319f1f7e": [],
+ "61a80e04bd01fbc6c2750e50425427379c61b9654d5ef35451a982527f9cb611": [
+  {
+   "scanner": "semgrep",
+   "file": "e064.py",
+   "rule": "http-request-to-variable-url",
+   "cwe": [
+    918
+   ],
+   "severity": "warning",
+   "line": 7,
+   "message": "Server-side request to a URL that is not a constant; check where it points."
+  }
+ ],
+ "c1b05b63749a062e3d4624d3f9dc30161af64098135613690af39244535c2dda": [],
+ "ed770e73ab08a1ee4390ae915b63b7d13d49c6adcb7e3f6ff3057b6991c098f2": [
+  {
+   "scanner": "semgrep",
+   "file": "e066.py",
+   "rule": "http-request-to-variable-url",
+   "cwe": [
+    918
+   ],
+   "severity": "warning",
+   "line": 5,
+   "message": "Server-side request to a URL that is not a constant; check where it points."
+  }
+ ],
+ "173ba435f22aabc112cf504ac01a10d7b2f8a2fa1c13e6ceee1a0e6ab97f21d1": [],
+ "061e3e6411e25cd16aca25f25a6cc635329d7fcb858b290318250fc677d8c834": [
+  {
+   "scanner": "semgrep",
+   "file": "e068.py",
+   "rule": "http-request-to-variable-url",
+   "cwe": [
+    918
+   ],
+   "severity": "warning",
+   "line": 10,
+   "message": "Server-side request to a URL that is not a constant; check where it points."
+  }
+ ],
+ "a49abcd8fa0f658ca10c32072ebe332b09e10f37d67743c23b41d8feed6957c0": [],
+ "b467726910415a78c6c1ba6fa174c38eb5bf9b093693c7958e8293123d6df3d9": [],
+ "48220611146c26b4b1f751325be75d86933e469ee6ecf8211477bf91256f461d": [],
+ "fe77bb15c586eed6c0f93348c55a7d79011bd06c491b55ff489a613113a4a556": [
+  {
+   "scanner": "semgrep",
+   "file": "e072.py",
+   "rule": "redirect-to-request-value",
+   "cwe": [
+    601
+   ],
+   "severity": "error",
+   "line": 9,
+   "message": "Redirect target comes from the request."
+  }
+ ],
+ "b1b897b72c56550a95b0d7f0cec50df7b5945a6496b47ad468ced7c8945848cb": [],
+ "c04ace960eb1933ffef5a8bafb4106c636864f6a818065417b58402f45f5547b": [
+  {
+   "scanner": "semgrep",
+   "file": "e074.py",
+   "rule": "redirect-to-request-value",
+   "cwe": [
+    601
+   ],
+   "severity": "error",
+   "line": 11,
+   "message": "Redirect target comes from the request."
+  }
+ ],
+ "1689e8a5ec9c6b09d299b56ef3e2714b33a79a4f5358c7133499ac9e116159c6": [],
+ "8803da244a9508992aa2aea9c4dd4941f5b0c1ab169db68d29bfe703b247ebec": [
+  {
+   "scanner": "semgrep",
+   "file": "e076.py",
+   "rule": "redirect-to-request-value",
+   "cwe": [
+    601
+   ],
+   "severity": "error",
+   "line": 11,
+   "message": "Redirect target comes from the request."
+  }
+ ],
+ "ba1a816be39e0ceaf6a5de93adf660b2d37674eb439c9d5221b958eb6dac4416": [
+  {
+   "scanner": "semgrep",
+   "file": "e077.py",
+   "rule": "redirect-to-request-value",
+   "cwe": [
+    601
+   ],
+   "severity": "error",
+   "line": 23,
+   "message": "Redirect target comes from the request."
+  }
+ ],
+ "a89438f7ddd0f2e6445a3e874f4b00381c8fe8e90daed89a9cc8b71cd2f9e630": [
+  {
+   "scanner": "semgrep",
+   "file": "e078.py",
+   "rule": "upload-saved-under-client-name",
+   "cwe": [
+    434
+   ],
+   "severity": "error",
+   "line": 14,
+   "message": "Uploaded file saved under the client's file name without checks."
+  }
+ ],
+ "81da133116fc14b00f8ab5de95345c55643425359f876aef16cfc81221a86672": [],
+ "40589ed223a197fb0daedf931a069d7fe924168d3d41c15c2f2ca3c654dbe0ca": [
+  {
+   "scanner": "semgrep",
+   "file": "e080.py",
+   "rule": "ecb-mode",
+   "cwe": [
+    327
+   ],
+   "severity": "error",
+   "line": 8,
+   "message": "ECB mode leaks patterns in the plaintext."
+  },
+  {
+   "scanner": "semgrep",
+   "file": "e080.py",
+   "rule": "ecb-mode",
+   "cwe": [
+    327
+   ],
+   "severity": "error",
+   "line": 13,
+   "message": "ECB mode leaks patterns in the plaintext."
+  }
+ ],
+ "a93061fd8b0c7cabde2f740335c175ae1b1914b27e4844c536bbff4d39334e91": [],
+ "e3c43adb9310a2861ee0fb3fce920595734ed6a8de3b1347dc432cae05f7d458": [
+  {
+   "scanner": "semgrep",
+   "file": "e082.py",
+   "rule": "predictable-random-for-secret",
+   "cwe": [
+    338
+   ],
+   "severity": "warning",
+   "line": 5,
+   "message": "random is not cryptographically secure; use secrets for tokens and codes."
+  }
+ ],
+ "ee6d0afad90ee3696b3c5dd23ecbd396916b7c0e61a7eb7579791df4be040369": [],
+ "24d585b925df9f0562af8df4b5a7f366e014d412169b7bf703820824de0ab85f": [
+  {
+   "scanner": "semgrep",
+   "file": "e084.py",
+   "rule": "weak-hash",
+   "cwe": [
+    327
+   ],
+   "severity": "warning",
+   "line": 5,
+   "message": "MD5 or SHA-1 is not suitable for passwords, signatures or tokens."
+  },
+  {
+   "scanner": "semgrep",
+   "file": "e084.py",
+   "rule": "weak-hash",
+   "cwe": [
+    327
+   ],
+   "severity": "warning",
+   "line": 9,
+   "message": "MD5 or SHA-1 is not suitable for passwords, signatures or tokens."
+  }
+ ],
+ "cca87c3e3f28bb063ac607ec057fc0c5777ed0e622cfa011d2bb2df8c04daa64": [],
+ "68904f44b60a523efddc5c3dce3e59c58303dce5d151dc118bf7923dd966b1ff": [
+  {
+   "scanner": "semgrep",
+   "file": "e086.py",
+   "rule": "predictable-random-for-secret",
+   "cwe": [
+    338
+   ],
+   "severity": "warning",
+   "line": 6,
+   "message": "random is not cryptographically secure; use secrets for tokens and codes."
+  }
+ ],
+ "100bc18db08ddb93628d8d79c82786164b302df64a7b1010ee9ea812187caee5": [],
+ "cee0c77ca0b384570823037dfe2b75fc65fd6abf11c12df6c56e917e44698a31": [
+  {
+   "scanner": "semgrep",
+   "file": "e088.py",
+   "rule": "weak-hash",
+   "cwe": [
+    327
+   ],
+   "severity": "warning",
+   "line": 5,
+   "message": "MD5 or SHA-1 is not suitable for passwords, signatures or tokens."
+  }
+ ],
+ "990e29a129396d41a7d736b5fa97ca313da1b9cbff762b71a55733172d192e6c": [],
+ "1b01a475429a12ca73634c8ba01b447c3012ecb909b8b87a72c7a48e6f53eead": [
+  {
+   "scanner": "semgrep",
+   "file": "e090.py",
+   "rule": "html-built-from-fstring",
+   "cwe": [
+    79
+   ],
+   "severity": "error",
+   "line": 3,
+   "message": "HTML built by string formatting without escaping the inserted value."
+  }
+ ],
+ "b662ec7fe323f91c8931461e817794a0ebac06525486701ad64bb11306d39061": [
+  {
+   "scanner": "semgrep",
+   "file": "e091.py",
+   "rule": "html-built-from-fstring",
+   "cwe": [
+    79
+   ],
+   "severity": "error",
+   "line": 9,
+   "message": "HTML built by string formatting without escaping the inserted value."
+  }
+ ],
+ "19b967d3df011088c4a783299bc9774d3c25b47e6766067e77466edb28fd48e9": [
+  {
+   "scanner": "semgrep",
+   "file": "e092.py",
+   "rule": "html-built-from-fstring",
+   "cwe": [
+    79
+   ],
+   "severity": "error",
+   "line": 9,
+   "message": "HTML built by string formatting without escaping the inserted value."
+  }
+ ],
+ "bd38fd8ecdb014683ded40443c9d04e996d26d803195730b41fa435851dd23c0": [],
+ "0bb43d9edfc865531166da7f3239b3afa2af7342560d5c5751a0bf017f79b766": [
+  {
+   "scanner": "semgrep",
+   "file": "e094.py",
+   "rule": "html-built-from-fstring",
+   "cwe": [
+    79
+   ],
+   "severity": "error",
+   "line": 2,
+   "message": "HTML built by string formatting without escaping the inserted value."
+  }
+ ],
+ "a2b03fc2c708f85af19acf67b9ad3e55b58250fa8822fb4a7c1355687bd47375": [],
+ "431c4b3f3d509a095959f0cafb496eee213d26bf496510e435195dd4787b0662": [],
+ "7f588e0fc084720396824f483a1beef84df98ae552e2163c456c93bfc58bc9c6": [
+  {
+   "scanner": "semgrep",
+   "file": "e097.py",
+   "rule": "html-built-from-fstring",
+   "cwe": [
+    79
+   ],
+   "severity": "error",
+   "line": 6,
+   "message": "HTML built by string formatting without escaping the inserted value."
+  }
+ ],
+ "9c31c67591982b37c6a826af08b93292651eb63b3ebf5a24aeb655d4a8ca3383": [
+  {
+   "scanner": "semgrep",
+   "file": "e098.py",
+   "rule": "html-built-from-fstring",
+   "cwe": [
+    79
+   ],
+   "severity": "error",
+   "line": 3,
+   "message": "HTML built by string formatting without escaping the inserted value."
+  }
+ ],
+ "73b6742f102f5f2e77f272461ab8df4dc71435b3f6a206d85e88060c9a89d8e6": []
+}

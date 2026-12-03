@@ -155,3 +155,26 @@ All numbers are in `results/evaluation/results.md`; limits are in `limitations.m
 2. *A test punished correct code.* In `ci_gzip_file` the fake `gzip` left no output file, so any answer that checked for the `.gz` file was marked wrong, and a returned path object was rejected. After the fix that task went from 20% to 100% correct. I changed the test after seeing results, so the 20 affected answers were retested and the change is listed in the limitations.
 3. *Reading, not just counting.* I read all 84 correctness failures and 12 security verdicts; the verdicts all matched the code. That is a small check by the same person who built the scorer, not an independent estimate of its error rate.
 
+## Step 7: Demo and deploy
+
+**What visitors get.** The existing dashboard (results by model, weakness type and wording, the task drill-down, scanner agreement) plus a new **Try it** tab. Pick one of 100 examples (each task's flawed and safe solution) or paste Python, and see which of the 14 Semgrep rules fire and why. The code is only scanned, never run, so a visitor cannot make the server execute anything.
+
+**Where it is hosted, and why.** Streamlit Community Cloud. The dashboard is already a Streamlit app, the repository is public on GitHub, and the host builds straight from it, so there is no second copy of the code and no server to manage. Visitors need no account. Hugging Face Spaces would also work but needs a Docker file to install Semgrep; Render and Vercel are aimed at web servers, not data apps. The trade-off: a free app sleeps when nobody visits and takes a moment to wake.
+
+**No secrets.** Nothing in the demo calls a model, so it needs no key. The Groq key is only for generating code on your own computer and stays out of the host's Secrets box.
+
+**What I tested.**
+
+- A clean Linux container with Python 3.11 and only `dashboard/requirements.txt` installed (the closest I can get to the host without your login): the app loaded with all six tabs, Semgrep installed from pip, the flawed SQL example produced the right finding and the safe one produced none. In that container a live scan took about 16 seconds, which is why the 100 built-in examples are answered from findings saved in advance. The saved findings agree with the earlier known-answer check: 40 flawed solutions flagged and 4 safe ones flagged by mistake, 44 in all, and a test keeps them in step.
+- Locally the dashboard loads in a few seconds (about 2 seconds to read the data). The first visit on the host will be slower while it builds.
+- The 173 automated tests pass, including ones that drive the Try it tab with a fake scanner.
+
+**Things worth knowing.**
+
+- *Finding nothing is not a clean bill of health.* The tab says so. The rules cannot see a missing permission check, so those flawed examples show "No rule fired".
+- *The model's own code is not shown*, because publishing the 1,200 answers is a decision I left to you. The drill-down shows the prompt and my hand-written solutions instead.
+- *Dependencies in two places.* The host reads `dashboard/requirements.txt` before the root `requirements.txt`, because a file next to the app takes priority. It leaves out Flask and cryptography, which the dashboard does not need, so the build is smaller.
+- *My first container test copied the entire project, including the local Python environment, and stalled for minutes.* I stopped that one container and copied only the folders the app uses. Test environments should hold what the host will hold.
+
+**What still needs you.** Signing in to Streamlit Community Cloud with GitHub, and, for the extension, creating a Marketplace or Open VSX publisher. `DEPLOY.md` lists each step.
+

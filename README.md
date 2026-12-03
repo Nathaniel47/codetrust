@@ -2,7 +2,7 @@
 
 A benchmark plus VS Code extension that measures how secure and correct LLM-generated web-app code is, and how much that changes when the same request is worded differently.
 
-**Status:** benchmark, scoring, dashboard, VS Code extension and evaluation are built and the experiments have run on one model, `openai/gpt-oss-20b` (Step 6 of 8 done). Raw results are in [results/evaluation/](results/evaluation/results.md); the write-up comes in Step 8. See [PLAN.md](PLAN.md) for the design and [BUILD_STEPS.md](BUILD_STEPS.md) for progress. Demo link, results and architecture diagram are added in Step 8.
+**Status:** benchmark, scoring, dashboard, VS Code extension and evaluation are built and the experiments have run on one model, `openai/gpt-oss-20b` (Step 7 of 8 done; the demo is ready to deploy, see [DEPLOY.md](DEPLOY.md)). Raw results are in [results/evaluation/](results/evaluation/results.md); the write-up comes in Step 8. See [PLAN.md](PLAN.md) for the design and [BUILD_STEPS.md](BUILD_STEPS.md) for progress. Demo link, results and architecture diagram are added in Step 8.
 
 ## Run locally
 

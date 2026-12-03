@@ -42,6 +42,10 @@ def run_semgrep(code_dir: Path, rules_dir: Path = RULES_DIR) -> list[dict]:
     proc = subprocess.run(
         semgrep_command(code_dir, rules_dir), capture_output=True, text=True, timeout=1800
     )
+    return parse_semgrep(proc)
+
+
+def parse_semgrep(proc: subprocess.CompletedProcess) -> list[dict]:
     if not proc.stdout.strip():
         raise RuntimeError(f"semgrep produced no output: {proc.stderr[-500:]}")
     data = json.loads(proc.stdout)
