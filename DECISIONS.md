@@ -11,6 +11,12 @@ A log of choices made without asking, newest first. Each entry: **Decision**, **
 - **How to reverse:**
 -->
 
+## 2026-12-03: The 1,200 raw model answers stay unpublished for now
+- **Decision:** Keep the raw answers out of the repo. Tasks, prompts, tests, rules and per-answer scores are published; the write-up, README and blog post already say the answers are not.
+- **Options:** 1) Publish all 1,200. 2) Publish a small sample (for example the SSRF answers). 3) Publish none for now.
+- **Reasoning:** Not needed to reproduce or check the results. Generated code may carry other people's licences and the provider's terms on sharing outputs were not checked for this purpose. The owner chose option 3.
+- **How to reverse:** Read the provider's terms, add the answers (or a sample) under `results/`, then update the sentences in `README.md`, `docs/writeup.md` and the blog post that say they are unpublished.
+
 ## 2026-12-03: Removed an unsupported claim about other benchmarks from the write-up
 - **Decision:** The problem section of `docs/writeup.md` said existing security benchmarks "mostly check code with static scanners alone, and many report one prompt per task". The abstracts I later read (LLMSecEval, CyberSecEval) do not support that, so it now says only what is true of this project and cites two papers on prompt sensitivity, noting they are not about code security.
 - **Options:** 1) Leave it. 2) Hedge it. 3) Replace it with claims the sources support.
