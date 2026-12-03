@@ -11,6 +11,12 @@ A log of choices made without asking, newest first. Each entry: **Decision**, **
 - **How to reverse:**
 -->
 
+## 2026-12-03: The demo GIF is stitched from screenshots of the live app
+- **Decision:** `docs/demo.gif` is four captioned screenshots (results, flawed example, safe example, pasted snippet), 3.2 s each, about 220 KB.
+- **Options:** 1) Screen-record with the Chrome extension's GIF tool (the owner's Chrome would not render for my tools). 2) Stitch screenshots from the built-in browser. 3) Ask the owner to record one.
+- **Reasoning:** Option 2 works now, is small, and shows the real deployed app. A smoother recording can replace it later.
+- **How to reverse:** Replace `docs/demo.gif`; the README link stays the same.
+
 ## 2026-12-03: Demo deployed by the owner; I verified it rather than driving the browser
 - **Decision:** The owner clicked through Streamlit Community Cloud; I checked the live app in the built-in browser and added the link to the README and portfolio card.
 - **Options:** 1) Drive the owner's Chrome. 2) Owner clicks, I verify. 3) Skip verification.

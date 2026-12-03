@@ -4,7 +4,7 @@ A benchmark and VS Code extension that measure how often AI-written web-app code
 
 **Live demo:** <https://codetrust-nuhqnjq5j32f84xbsytthn.streamlit.app/> (free hosting: if nobody has visited for a while it sleeps and takes a moment to wake). Browse the results, or open the **Try it** tab to scan an example or your own Python. Hosting steps: [DEPLOY.md](DEPLOY.md).
 
-<!-- GIF placeholder: a short screen recording of the dashboard's "Try it" tab goes here. -->
+![Demo: the results tab, a flawed example, its safe version, and a pasted snippet scanned live](docs/demo.gif)
 
 ## What it found
 
