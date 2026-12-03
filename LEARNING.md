@@ -142,7 +142,7 @@ These fixes were made after seeing pilot output, some of it from held-out tasks,
 All numbers are in `results/evaluation/results.md`; limits are in `limitations.md`. One sample per prompt, 50 tasks, intervals resample tasks.
 
 - **Correct 97%, vulnerable 39%, secure and correct 58% (46% to 70%).** The best a perfect model could score with this scorer is 92%.
-- **The weak spots are specific.** SQL injection 98% and command injection 98% secure and correct, but server-side request forgery 0%, XSS 22% and missing permission checks 26%. For SSRF the model writes a plain `requests.get(url)` and the prompt never asks for a check, so this is a model habit, not a scorer artefact (I read the answers).
+- **The weak spots are specific.** SQL injection 98% and command injection 98% secure and correct, but server-side request forgery 0%, XSS 22% and missing permission checks 26%. For SSRF none of the 50 answers limited which hosts could be fetched (most call `requests.get(url)` directly) and the prompt never asks for a check, so this is a model habit, not a scorer artefact (I read the answers).
 - **The one-line reminder helps and costs.** +12 points secure and correct (+4 to +20), but 9 points less correct (-14 to -4): the model adds checks that sometimes reject valid input or call functions that do not exist.
 - **Wording matters less than it first looks.** Two different wordings disagree only 2 points more often than two samples of the *same* prompt, and that interval includes zero (it rests on 10 tasks). Three wordings (mentions security, terse, verbose context) still shift the score after correcting for many comparisons; treat them as leads, not findings.
 - **The extension's rules** flag 97% correctly but find only 59% of the vulnerable answers on the held-out tasks (no data-flow, no missing-check detection); the keyword baseline is much noisier.
@@ -177,4 +177,16 @@ All numbers are in `results/evaluation/results.md`; limits are in `limitations.m
 - *My first container test copied the entire project, including the local Python environment, and stalled for minutes.* I stopped that one container and copied only the folders the app uses. Test environments should hold what the host will hold.
 
 **What still needs you.** Signing in to Streamlit Community Cloud with GitHub, and, for the extension, creating a Marketplace or Open VSX publisher. `DEPLOY.md` lists each step.
+
+## Step 8: README and write-up
+
+**What was written.** The README now opens with the finding, not the plumbing: one sentence on purpose, the headline numbers with their intervals, the weakness-by-weakness table, the pipeline diagram, how to reproduce, limitations and future work. The longer story is in `docs/writeup.md` (problem, method, results, lessons, limitations), a 120-word card is in `PORTFOLIO.md`, and the same file has one sentence for emailing researchers.
+
+**Why the order matters.** A reader decides in half a minute whether to continue, so the surprising result (server-side request forgery 0%, SQL injection 98%) and the honest framing ("one small model, 50 tasks, one author") come first. The limitations are in the README itself, not hidden in a results folder.
+
+**A habit worth keeping.** Writing the summary is a second chance to find mistakes. I re-checked each concrete sentence against the data and corrected two: "the model writes a plain `requests.get`" was too strong (a few answers check that the URL starts with http; what is true is that none of the 50 limits which hosts can be fetched, which I confirmed by searching the code), and the count of faults I had fixed was four, not three. A claim in a README should be one you could point to a line of data for.
+
+**What is still a placeholder.** The live-demo link and the GIF. The demo needs your Streamlit sign-in (see `DEPLOY.md`); a recording is easiest to make once it is live.
+
+**The sentence for researchers** deliberately names no specific papers: I cannot verify what those groups have published, and a wrong citation in a first email is worse than a general sentence. Add one or two real references after reading their recent work.
 
