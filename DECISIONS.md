@@ -11,6 +11,12 @@ A log of choices made without asking, newest first. Each entry: **Decision**, **
 - **How to reverse:**
 -->
 
+## 2026-12-03: Removed an unsupported claim about other benchmarks from the write-up
+- **Decision:** The problem section of `docs/writeup.md` said existing security benchmarks "mostly check code with static scanners alone, and many report one prompt per task". The abstracts I later read (LLMSecEval, CyberSecEval) do not support that, so it now says only what is true of this project and cites two papers on prompt sensitivity, noting they are not about code security.
+- **Options:** 1) Leave it. 2) Hedge it. 3) Replace it with claims the sources support.
+- **Reasoning:** I wrote the sentence from general impression, not from the papers; a reader who knows those benchmarks would catch it.
+- **How to reverse:** Restore the previous sentence with `git revert`.
+
 ## 2026-12-03: The demo GIF is stitched from screenshots of the live app
 - **Decision:** `docs/demo.gif` is four captioned screenshots (results, flawed example, safe example, pasted snippet), 3.2 s each, about 220 KB.
 - **Options:** 1) Screen-record with the Chrome extension's GIF tool (the owner's Chrome would not render for my tools). 2) Stitch screenshots from the built-in browser. 3) Ask the owner to record one.

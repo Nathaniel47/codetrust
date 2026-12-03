@@ -4,7 +4,7 @@ Nathaniel Ankomah Aidoo. Code (MIT) and dataset (CC BY 4.0): <https://github.com
 
 ## 1. Problem
 
-Developers increasingly accept code written by AI assistants. Two questions matter before trusting it: how often is the code both *correct* and *secure*, and does that depend on how the request happens to be worded? Existing security benchmarks mostly check code with static scanners alone, and many report one prompt per task. A scanner misses flaws that are about what is absent (a permission check never written), and one prompt per task cannot tell a real wording effect from the randomness of sampling.
+Developers increasingly accept code written by AI assistants. Two questions matter before trusting it: how often is the code both *correct* and *secure*, and does that depend on how the request happens to be worded? A static scanner can miss flaws that are about what is absent (a permission check never written), and a single prompt per task cannot tell a real wording effect from the randomness of sampling. Prompt wording is known to matter in other settings [Sclar et al. 2023, arXiv:2310.11324; Mizrahi et al. 2023, arXiv:2401.00595], but those studies are not about code security.
 
 CodeTrust is a small, fully automatic testbed for these questions, built to run on a laptop with free-tier APIs. Its scope is deliberately narrow: Python and Flask, single functions or routes, one model.
 
