@@ -8,7 +8,7 @@
       "semgrep": "1.185.0"
     }
   },
-  "git_commit": "3df0513df27b5c2ce47bfa94284ec7e1dda4112c",
+  "git_commit": "b8cdfc34720f47ec405b8b405f10a358ec8f3939",
   "generation": {
     "models": {
       "groq": {

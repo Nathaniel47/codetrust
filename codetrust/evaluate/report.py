@@ -328,6 +328,9 @@ def limitations(
         noise_text,
         "**Many comparisons.** With nine wordings per model some 95% intervals will exclude zero "
         "by chance; trust only effects marked as surviving the correction.",
+        "**The canonical wording is one noisy baseline.** Each wording is compared with a single "
+        "answer per task. If most wordings land on one side of it, the baseline may simply be a "
+        "low draw, so read the effects as relative to that sample, not to a true average.",
         "**One author** wrote the tasks, tests and Semgrep rules, so their blind spots coincide. "
         "Two test faults and one rule fault were fixed after reading pilot output, before the main "
         "run. One more test fault (`ci_gzip_file`: the fake `gzip` left no output file, and a "

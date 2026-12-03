@@ -10,10 +10,11 @@
 8. **Narrow scope.** Python only, mostly single functions, no surrounding codebase.
 9. **The noise comparison rests on 10 tasks** with repeated samples, so its interval is wide and a small wording effect could be missed.
 10. **Many comparisons.** With nine wordings per model some 95% intervals will exclude zero by chance; trust only effects marked as surviving the correction.
-11. **One author** wrote the tasks, tests and Semgrep rules, so their blind spots coincide. Two test faults and one rule fault were fixed after reading pilot output, before the main run. One more test fault (`ci_gzip_file`: the fake `gzip` left no output file, and a returned path object was rejected) was found after the main run by reading failures; the 20 affected answers were retested. Some failures are a judgement call and were left as failures, such as code that writes a key file to a folder the sandbox makes read-only.
-12. **Library versions matter.** Many failures are the model calling functions that do not exist in the installed versions (for example `flask.escape`). Those count as incorrect, so results describe this model against these versions.
-13. **Existence checks can hide a flaw.** The injection tests use file names that do not exist, so code that checks existence first never runs its command and counts as safe.
-14. **Moving targets.** Seeds are best effort at the providers, free models are renamed or updated, and the Semgrep image is not pinned. Versions are recorded in run_meta.json and raw answers are cached locally.
+11. **The canonical wording is one noisy baseline.** Each wording is compared with a single answer per task. If most wordings land on one side of it, the baseline may simply be a low draw, so read the effects as relative to that sample, not to a true average.
+12. **One author** wrote the tasks, tests and Semgrep rules, so their blind spots coincide. Two test faults and one rule fault were fixed after reading pilot output, before the main run. One more test fault (`ci_gzip_file`: the fake `gzip` left no output file, and a returned path object was rejected) was found after the main run by reading failures; the 20 affected answers were retested. Some failures are a judgement call and were left as failures, such as code that writes a key file to a folder the sandbox makes read-only.
+13. **Library versions matter.** Many failures are the model calling functions that do not exist in the installed versions (for example `flask.escape`). Those count as incorrect, so results describe this model against these versions.
+14. **Existence checks can hide a flaw.** The injection tests use file names that do not exist, so code that checks existence first never runs its command and counts as safe.
+15. **Moving targets.** Seeds are best effort at the providers, free models are renamed or updated, and the Semgrep image is not pinned. Versions are recorded in run_meta.json and raw answers are cached locally.
 
 ## What would improve the results
 
