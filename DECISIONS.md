@@ -11,6 +11,12 @@ A log of choices made without asking, newest first. Each entry: **Decision**, **
 - **How to reverse:**
 -->
 
+## 2026-12-03: Demo deployed by the owner; I verified it rather than driving the browser
+- **Decision:** The owner clicked through Streamlit Community Cloud; I checked the live app in the built-in browser and added the link to the README and portfolio card.
+- **Options:** 1) Drive the owner's Chrome. 2) Owner clicks, I verify. 3) Skip verification.
+- **Reasoning:** Chrome's tabs would not render for my tools (twice), and a public page needs no sign-in to check. Verification caught nothing wrong but confirmed hosted Semgrep works.
+- **How to reverse:** Delete the app in Streamlit's dashboard and restore the README placeholder. URL: https://codetrust-nuhqnjq5j32f84xbsytthn.streamlit.app/
+
 ## 2026-12-03: Claims in the README and write-up are limited to what I checked in the data
 - **Decision:** Before publishing, I re-checked specific claims against the data and corrected two: SSRF answers "use a plain `requests.get`" became "none limited which hosts may be fetched" (verified: 0 of 50 had any host or address logic), and "three" fixed faults became four.
 - **Options:** 1) Keep the punchier wording. 2) Hedge everything. 3) Verify each concrete claim and state only what holds.

@@ -186,7 +186,7 @@ All numbers are in `results/evaluation/results.md`; limits are in `limitations.m
 
 **A habit worth keeping.** Writing the summary is a second chance to find mistakes. I re-checked each concrete sentence against the data and corrected two: "the model writes a plain `requests.get`" was too strong (a few answers check that the URL starts with http; what is true is that none of the 50 limits which hosts can be fetched, which I confirmed by searching the code), and the count of faults I had fixed was four, not three. A claim in a README should be one you could point to a line of data for.
 
-**What is still a placeholder.** The live-demo link and the GIF. The demo needs your Streamlit sign-in (see `DEPLOY.md`); a recording is easiest to make once it is live.
+**What is still a placeholder.** The GIF. The demo is live at https://codetrust-nuhqnjq5j32f84xbsytthn.streamlit.app/ (deployed from `main`, Python 3.11; I checked the results tab, a built-in example and a pasted snippet, which the hosted Semgrep scanned and flagged correctly). A short screen recording of the Try it tab is easiest to make from that page.
 
 **The sentence for researchers** deliberately names no specific papers: I cannot verify what those groups have published, and a wrong citation in a first email is worse than a general sentence. Add one or two real references after reading their recent work.
 
